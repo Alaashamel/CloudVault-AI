@@ -8,6 +8,8 @@ export const fileService = {
         limit?: number;
         sort?: string;
         order?: 'asc' | 'desc';
+        search?: string;
+        category?: string;
     }): Promise<PaginatedResponse<FileItem>> {
         const { data } = await api.get<PaginatedResponse<FileItem>>('/files', { params });
         return data;

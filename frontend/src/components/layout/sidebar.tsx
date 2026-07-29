@@ -42,28 +42,28 @@ interface SidebarProps {
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
-  { icon: Upload, label: 'Upload', href: '/upload' },
-  { icon: FolderOpen, label: 'Files', href: '/files' },
-  { icon: Search, label: 'Search', href: '/search' },
-  { icon: Star, label: 'Favorites', href: '/favorites' },
-  { icon: Sparkles, label: 'AI Features', href: '/ai' },
-  { icon: PieChart, label: 'Analytics', href: '/analytics' },
-  { icon: Trash2, label: 'Recycle Bin', href: '/recycle-bin' },
+  { icon: Upload, label: 'Files', href: '/dashboard/files' },
+  { icon: FolderOpen, label: 'Folders', href: '/dashboard/folders' },
+  { icon: Search, label: 'Search', href: '/dashboard/search' },
+  { icon: Star, label: 'Starred', href: '/dashboard/starred' },
+  { icon: Sparkles, label: 'AI Search', href: '/dashboard/search' },
+  { icon: PieChart, label: 'Analytics', href: '/dashboard' },
+  { icon: Trash2, label: 'Trash', href: '/dashboard/trash' },
 ];
 
 const filterItems = [
-  { icon: Image, label: 'Images', href: '/files?filter=image' },
-  { icon: Video, label: 'Videos', href: '/files?filter=video' },
-  { icon: Music, label: 'Audio', href: '/files?filter=audio' },
-  { icon: FileText, label: 'Documents', href: '/files?filter=document' },
-  { icon: Archive, label: 'Archives', href: '/files?filter=archive' },
+  { icon: Image, label: 'Images', href: '/dashboard/files?filter=image' },
+  { icon: Video, label: 'Videos', href: '/dashboard/files?filter=video' },
+  { icon: Music, label: 'Audio', href: '/dashboard/files?filter=audio' },
+  { icon: FileText, label: 'Documents', href: '/dashboard/files?filter=document' },
+  { icon: Archive, label: 'Archives', href: '/dashboard/files?filter=archive' },
 ];
 
 const bottomItems = [
-  { icon: HardDrive, label: 'Storage', href: '/settings/storage' },
-  { icon: Shield, label: 'Security', href: '/settings/security' },
-  { icon: Settings, label: 'Settings', href: '/settings' },
-  { icon: HelpCircle, label: 'Help', href: '/help' },
+  { icon: HardDrive, label: 'Storage', href: '/dashboard/settings' },
+  { icon: Shield, label: 'Security', href: '/dashboard/settings' },
+  { icon: Settings, label: 'Settings', href: '/dashboard/settings' },
+  { icon: HelpCircle, label: 'Help', href: '/dashboard/settings' },
 ];
 
 export default function Sidebar({ isCollapsed, onToggle, isMobileOpen, onMobileClose }: SidebarProps) {
