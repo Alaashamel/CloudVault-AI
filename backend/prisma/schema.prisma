@@ -1,0 +1,252 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider  = "postgresql"
+    url       = env("DATABASE_URL")
+    directUrl = env("DIRECT_URL")
+}
+
+enum PlanType {
+    free
+    premium_1tb
+    premium_5tb
+    premium_10tb
+    business
+}
+
+enum FileCategory {
+    image
+    video
+    audio
+    document
+    pdf
+    spreadsheet
+    presentation
+    archive
+    code
+    other
+}
+
+enum FolderColor {
+    red
+    orange
+    yellow
+    green
+    blue
+    purple
+    pink
+    gray
+    default
+}
+
+model User {
+    id               String    @id @default(cuid())
+    email            String    @unique
+    name             String
+    password         String
+    avatar           String?
+    plan             PlanType  @default(free)
+    storageUsed      BigInt    @default(0)
+    storageLimit     BigInt    @default(274877906944) // 256 GB in bytes
+    emailVerified    Boolean   @default(false)
+    twoFactorEnabled Boolean   @default(false)
+    twoFactorSecret  String?
+    refreshToken     String?
+    lastLogin        DateTime?
+    createdAt        DateTime  @default(now())
+    updatedAt        DateTime  @updatedAt
+
+    files          File[]
+    folders        Folder[]
+    sessions       Session[]
+    loginHistory   LoginHistory[]
+    trustedDevices TrustedDevice[]
+    notifications  Notification[]
+
+    @@map("users")
+}
+
+model Session {
+    id        String   @id @default(cuid())
+    userId    String
+    token     String   @unique
+    device    String?
+    ip        String?
+    userAgent String?
+    expiresAt DateTime
+    createdAt DateTime @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("sessions")
+}
+
+model LoginHistory {
+    id        String   @id @default(cuid())
+    userId    String
+    ip        String?
+    device    String?
+    browser   String?
+    location  String?
+    success   Boolean  @default(true)
+    createdAt DateTime @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("login_history")
+}
+
+model TrustedDevice {
+    id          String   @id @default(cuid())
+    userId      String
+    fingerprint String
+    device      String?
+    lastUsed    DateTime @default(now())
+    createdAt   DateTime @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, fingerprint])
+    @@map("trusted_devices")
+}
+
+model File {
+    id            String       @id @default(cuid())
+    name          String
+    originalName  String
+    storagePath   String
+    bucket        String       @default("cloudvault-files")
+    mimeType      String
+    size          BigInt
+    category      FileCategory
+    tags          String[]     @default([])
+    isStarred     Boolean      @default(false)
+    isFavorite    Boolean      @default(false)
+    isPrivate     Boolean      @default(false)
+    isDeleted     Boolean      @default(false)
+    deletedAt     DateTime?
+    ownerId       String
+    folderId      String?
+    sharedWith    String[]     @default([])
+    thumbnail     String?
+    metadata      Json?
+    aiTags        String[]     @default([])
+    aiDescription String?
+    ocrText       String?
+    createdAt     DateTime     @default(now())
+    updatedAt     DateTime     @updatedAt
+
+    owner    User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    folder   Folder?       @relation(fields: [folderId], references: [id], onDelete: SetNull)
+    versions FileVersion[]
+
+    @@index([ownerId])
+    @@index([folderId])
+    @@index([category])
+    @@index([isDeleted])
+    @@index([name])
+    @@map("files")
+}
+
+model FileVersion {
+    id          String   @id @default(cuid())
+    fileId      String
+    version     Int
+    storagePath String
+    size        BigInt
+    metadata    Json?
+    createdAt   DateTime @default(now())
+
+    file File @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+    @@unique([fileId, version])
+    @@map("file_versions")
+}
+
+model Folder {
+    id         String      @id @default(cuid())
+    name       String
+    parentId   String?
+    ownerId    String
+    color      FolderColor @default(default)
+    isFavorite Boolean     @default(false)
+    isShared   Boolean     @default(false)
+    sharedWith String[]    @default([])
+    itemCount  Int         @default(0)
+    totalSize  BigInt      @default(0)
+    createdAt  DateTime    @default(now())
+    updatedAt  DateTime    @updatedAt
+
+    owner    User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    parent   Folder?  @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+    children Folder[] @relation("FolderHierarchy")
+    files    File[]
+
+    @@index([ownerId])
+    @@index([parentId])
+    @@index([name])
+    @@map("folders")
+}
+
+model ShareLink {
+    id            String    @id @default(cuid())
+    fileId        String?
+    folderId      String?
+    userId        String
+    token         String    @unique
+    password      String?
+    expiresAt     DateTime?
+    maxDownloads  Int?
+    downloadCount Int       @default(0)
+    createdAt     DateTime  @default(now())
+
+    @@map("share_links")
+}
+
+model Notification {
+    id        String   @id @default(cuid())
+    userId    String
+    type      String
+    title     String
+    message   String
+    data      Json?
+    read      Boolean  @default(false)
+    createdAt DateTime @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId, read])
+    @@map("notifications")
+}
+
+model AIAnalysis {
+    id          String   @id @default(cuid())
+    fileId      String   @unique
+    tags        String[]
+    description String?
+    category    String?
+    ocrText     String?
+    objects     Json?
+    labels      Json?
+    faces       Int?
+    unsafe      Boolean  @default(false)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    @@map("ai_analyses")
+}
+
+model StorageAnalytics {
+    id         String   @id @default(cuid())
+    userId     String
+    date       DateTime @default(now())
+    used       BigInt   @default(0)
+    uploaded   BigInt   @default(0)
+    deleted    BigInt   @default(0)
+    filesCount Int      @default(0)
+
+    @@index([userId, date])
+    @@map("storage_analytics")
+}
