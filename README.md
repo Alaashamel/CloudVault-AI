@@ -1,31 +1,30 @@
-# CloudVault AI
+<p align="center">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License">
+  <img src="https://img.shields.io/badge/Node.js-18%2B-green.svg" alt="Node.js">
+  <img src="https://img.shields.io/badge/TypeScript-5.x-blue.svg" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Docker-Compose-blue.svg" alt="Docker">
+  <img src="https://img.shields.io/badge/Next.js-14-black.svg" alt="Next.js">
+  <img src="https://img.shields.io/badge/Express.js-Green.svg" alt="Express">
+</p>
 
-> A modern AI-powered cloud storage platform. Upload, organize, search, and protect your files with intelligent automation and bank-grade security.
+<h1 align="center">CloudVault AI</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org)
-![Docker](https://img.shields.io/badge/Docker-Compose-blue.svg)
+<p align="center">
+  <strong>A modern AI-powered cloud storage platform</strong><br>
+  Upload, organize, search, and protect your files with intelligent automation and bank-grade security.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#tech-stack">Tech Stack</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#docker">Docker</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#license">License</a>
+</p>
 
 ---
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [Docker](#docker)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Overview
-
-CloudVault AI is a full-stack cloud storage application that combines traditional file management with artificial intelligence capabilities. Users can upload, organize, search, and share files with intelligent auto-tagging, smart search, and automated storage optimization — all wrapped in a modern, responsive UI.
 
 ## Features
 
@@ -114,42 +113,45 @@ CloudVault-AI/
 ## Tech Stack
 
 ### Frontend
-| Technology | Purpose |
-|---|---|
-| Next.js 14 | React framework with App Router |
-| React 18 | UI library |
-| TypeScript | Type safety |
-| Tailwind CSS 3 | Utility-first styling |
-| Radix UI | Accessible component primitives |
-| TanStack Query | Server state management |
-| Zustand | Client state management |
-| Framer Motion | Animations |
-| React Hook Form + Zod | Form validation |
-| React Dropzone | File drag & drop |
-| Recharts | Analytics charts |
-| Lucide React | Icons |
+
+| Technology      | Purpose                              |
+|-----------------|--------------------------------------|
+| Next.js 14      | React framework with App Router      |
+| React 18        | UI library                           |
+| TypeScript      | Type safety                          |
+| Tailwind CSS 3  | Utility-first styling                |
+| Radix UI        | Accessible component primitives      |
+| TanStack Query  | Server state management              |
+| Zustand         | Client state management              |
+| Framer Motion   | Animations                           |
+| React Hook Form | Form validation with Zod             |
+| React Dropzone  | File drag & drop                     |
+| Recharts        | Analytics charts                     |
+| Lucide React    | Icons                                |
 
 ### Backend
-| Technology | Purpose |
-|---|---|
-| Express.js | HTTP server |
-| TypeScript | Type safety |
-| Prisma ORM | Database client & migrations |
-| JWT + Bcrypt | Authentication |
-| Zod | Input validation |
-| Multer | File uploads |
-| Sharp | Image processing |
-| ioredis | Caching & rate limiting |
-| Supabase | Object storage adapter |
+
+| Technology      | Purpose                              |
+|-----------------|--------------------------------------|
+| Express.js      | HTTP server                          |
+| TypeScript      | Type safety                          |
+| Prisma ORM      | Database client & migrations         |
+| JWT + Bcrypt    | Authentication                       |
+| Zod             | Input validation                     |
+| Multer          | File uploads                         |
+| Sharp           | Image processing                     |
+| ioredis         | Caching & rate limiting              |
+| Supabase        | Object storage adapter               |
 
 ### DevOps
-| Technology | Purpose |
-|---|---|
-| Docker | Containerization |
-| Docker Compose | Multi-service orchestration |
-| GitHub Actions | CI/CD pipelines |
-| Husky + lint-staged | Pre-commit hooks |
-| ESLint + Prettier | Code quality & formatting |
+
+| Technology      | Purpose                              |
+|-----------------|--------------------------------------|
+| Docker          | Containerization                     |
+| Docker Compose  | Multi-service orchestration          |
+| GitHub Actions  | CI/CD pipelines                      |
+| Husky           | Pre-commit hooks                     |
+| ESLint + Prettier | Code quality & formatting           |
 
 ---
 
@@ -198,9 +200,8 @@ cd backend && npm run dev      # http://localhost:3001
 
 ### Environment Variables
 
-Copy `.env.example` to `.env` in both `frontend/` and `backend/` directories:
-
 ```bash
+# Copy env files
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
@@ -224,34 +225,34 @@ docker-compose up -d --build
 
 ## Project Status
 
-| Metric | Value |
-|---|---|
-| Version | 1.0.0 |
-| License | MIT |
-| Primary Language | TypeScript |
-| Full-Stack | Next.js + Express |
-| Database | PostgreSQL (via Prisma) |
-| Storage | S3 / Supabase |
-| Caching | Redis |
+| Metric         | Value           |
+|----------------|-----------------|
+| Version        | 1.0.0           |
+| License        | MIT             |
+| Language       | TypeScript      |
+| Framework      | Next.js + Express |
+| Database       | PostgreSQL (Prisma) |
+| Storage        | S3 / Supabase   |
+| Caching        | Redis           |
 
 ---
 
 ## Contributing
 
-Contributions are welcome! Please see the [Contributing Guide](docs/contributing-guide.md) for details on how to get started.
+Contributions are welcome! Please see the [Contributing Guide](docs/CONTRIBUTING.md) for details.
 
 ### Development Workflow
 
-1. Create a feature branch from `main`
+1. Create a feature branch from `master`
 2. Make your changes
 3. Write tests and lint your code
-4. Submit a pull request
+4. Submit a pull request with a clear description
 
 ---
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
@@ -261,3 +262,4 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 - Styled with [Tailwind CSS](https://tailwindcss.com/)
 - Powered by [Prisma](https://www.prisma.io/)
 - Icons by [Lucide](https://lucide.dev/)
+- Built with ❤️ by the CloudVault team
