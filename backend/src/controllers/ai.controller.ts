@@ -292,7 +292,7 @@ export class AIController {
                 avgFileSize,
                 storageUsed: Number(user?.storageUsed || 0),
                 storageLimit: Number(user?.storageLimit || 0),
-                usagePercentage: Number(user?.storageLimit)
+                usagePercentage: user && Number(user.storageLimit)
                     ? Math.round((Number(user.storageUsed) / Number(user.storageLimit)) * 10000) / 100
                     : 0,
                 plan: user?.plan,

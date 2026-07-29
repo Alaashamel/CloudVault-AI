@@ -30,7 +30,7 @@ const tabs = [
   { id: 'security', label: 'Security', icon: ShieldIcon },
   { id: 'appearance', label: 'Appearance', icon: PaletteIcon },
   { id: 'notifications', label: 'Notifications', icon: BellIcon },
-  { id: 'devices', label: 'Devices', icon: DeviceIcon },
+  { id: 'devices', label: 'Devices', icon: MonitorIcon },
 ];
 
 export default function SettingsPage() {

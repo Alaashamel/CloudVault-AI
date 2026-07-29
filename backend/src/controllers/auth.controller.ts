@@ -322,7 +322,7 @@ export class AuthController {
         return jwt.sign(
             { userId },
             process.env.JWT_SECRET || 'secret',
-            { expiresIn: process.env.JWT_EXPIRES_IN || '15m' },
+            { expiresIn: '15m' as any },
         );
     }
 
@@ -330,7 +330,7 @@ export class AuthController {
         return jwt.sign(
             { userId },
             process.env.JWT_REFRESH_SECRET || 'refresh-secret',
-            { expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d' },
+            { expiresIn: '7d' as any },
         );
     }
 
